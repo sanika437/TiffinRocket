@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TiffinRocket · Customer complaints</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚀</text></svg>">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<aside class="sidebar">
+  <div class="brand"><span class="logo">🚀</span><span>TiffinRocket</span></div>
+  <nav id="nav">
+    <a href="#overview" class="active">📊 Overview</a>
+    <a href="#reviews">💬 Reviews</a>
+    <a href="#themes">🏷️ Themes</a>
+    <a href="#classifier">🧪 Classifier</a>
+    <a href="#weekly">📄 Weekly report</a>
+  </nav>
+</aside>
+
+<div class="content">
+  <header class="top" id="overview">
+    <div>
+      <h1>Customer complaints</h1>
+      <p class="sub" id="range"></p>
+    </div>
+    <div class="actions">
+      <label class="select-wrap" aria-label="Choose week">📅 <select id="week"></select></label>
+      <button id="export" class="primary">⬇ Export report</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="kpis" id="stats" aria-live="polite"></section>
+
+    <section id="weekly">
+      <h2>Top 3 problems this week</h2>
+      <p class="hint">Negative reviews only, “other” excluded. Fix these first.</p>
+      <div class="problems" id="top"></div>
+    </section>
+
+    <section class="grid-2-1">
+      <div class="panel">
+        <h3>Negative reviews over time</h3>
+        <p class="hint">Weekly trend across all <span id="nweeks">4</span> weeks</p>
+        <div id="trend"></div>
+      </div>
+      <div class="panel">
+        <h3>Sentiment split</h3>
+        <p class="hint">All reviews this week</p>
+        <div class="donut-row" id="donut"></div>
+      </div>
+    </section>
+
+    <section class="grid-2-1">
+      <div class="panel" id="themes">
+        <h3>Complaints by theme</h3>
+        <p class="hint">Negative reviews this week</p>
+        <div id="bars"></div>
+      </div>
+      <div class="panel" id="classifier">
+        <h3>Try the classifier</h3>
+        <p class="hint">Hinglish and emojis work too.</p>
+        <textarea id="try" rows="3" placeholder="e.g. great, only 90 minutes late 👏"></textarea>
+        <div class="try-row"><button id="tryBtn" class="primary">Classify</button><span id="tryOut"></span></div>
+      </div>
+    </section>
+
+    <section class="panel" id="reviews">
+      <h3>Browse reviews</h3>
+      <div class="filters">
+        <input id="q" type="search" placeholder="🔍 Search text…" aria-label="Search reviews">
+        <select id="fTheme" aria-label="Filter by theme"><option value="">All themes</option></select>
+        <select id="fSent" aria-label="Filter by sentiment">
+          <option value="">All sentiments</option><option>negative</option><option>neutral</option><option>positive</option>
+        </select>
+      </div>
+      <p class="hint" id="count"></p>
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th>Date</th><th>Review</th><th>Theme</th><th>Sentiment</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</div>
+<script src="/static/app.js"></script>
+</body>
+</html>
